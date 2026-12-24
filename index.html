@@ -331,7 +331,7 @@
     let defaultDate = new Date();
     targetDeliveryDateStr = formatDate(defaultDate);
     targetDateDisplay.innerText = targetDeliveryDateStr;
-    customDatepicker.valueAsDate = defaultDate;
+    customDatepicker.value = `${defaultDate.getFullYear()}-${String(defaultDate.getMonth()+1).padStart(2,'0')}-${String(defaultDate.getDate()).padStart(2,'0')}`;
 
     function renderTags() {
       const container = document.getElementById('tagsContainer');
@@ -408,7 +408,7 @@
       if (period === '日付指定') {
         targetDateDisplay.style.display = 'none';
         dateInputContainer.classList.add('active');
-        if (!customDatepicker.value) customDatepicker.valueAsDate = defaultDate;
+        if (!customDatepicker.value) customDatepicker.value = `${defaultDate.getFullYear()}-${String(defaultDate.getMonth()+1).padStart(2,'0')}-${String(defaultDate.getDate()).padStart(2,'0')}`;
         updateCustomDate(customDatepicker);
       } else {
         dateInputContainer.classList.remove('active');
