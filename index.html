@@ -231,17 +231,9 @@
         </div>
 
         <div class="form-group">
-          <label>いつ届ける？（タイミング）</label>
-          <div class="options-grid">
-            <button type="button" class="option-btn" onclick="setPeriod('1ヶ月後', this)">1ヶ月後</button>
-            <button type="button" class="option-btn" onclick="setPeriod('3ヶ月後', this)">3ヶ月後</button>
-            <button type="button" class="option-btn" onclick="setPeriod('半年後', this)">半年後</button>
-            <button type="button" class="option-btn selected" onclick="setPeriod('1年後', this)">1年後</button>
-            <button type="button" class="option-btn" onclick="setPeriod('日付指定', this)" style="grid-column: span 2;">日付を直接指定</button>
-          </div>
-          
-          <div class="date-display" id="targetDateDisplay"></div>
-          <div class="date-input-container" id="dateInputContainer">
+          <label>いつ届ける？（お届け日）</label>
+          <div class="date-display" id="targetDateDisplay" style="display:none;"></div>
+          <div class="date-input-container active" id="dateInputContainer">
             <input type="date" id="customDatepicker" onchange="updateCustomDate(this)">
           </div>
         </div>
@@ -313,7 +305,7 @@
   </nav>
 
   <script>
-    let selectedPeriod = '1年後';
+    let selectedPeriod = '日付指定';
     let targetDeliveryDateStr = '';
     let base64Image = null;
     let items = JSON.parse(localStorage.getItem('timeCapsuleItems') || '[]');
@@ -337,9 +329,9 @@
     }
 
     let defaultDate = new Date();
-    defaultDate.setFullYear(defaultDate.getFullYear() + 1);
     targetDeliveryDateStr = formatDate(defaultDate);
     targetDateDisplay.innerText = targetDeliveryDateStr;
+    customDatepicker.valueAsDate = defaultDate;
 
     function renderTags() {
       const container = document.getElementById('tagsContainer');
